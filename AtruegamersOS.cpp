@@ -81,9 +81,9 @@ vector<string> parseCommand(const string& commandLine) {
 // --- Terminal Control (Platform-specific) ---
 void clearScreen() {
 #ifdef _WIN32
-    system("cls");
+    if (system("cls") != 0) { /* clear failed, keep going */ }
 #else
-    system("clear");
+    if (system("clear") != 0) { /* clear failed, keep going */ }
 #endif
 }
 
